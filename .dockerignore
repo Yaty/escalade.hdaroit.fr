@@ -1,0 +1,7 @@
+# L'image n'a besoin que du site et de la conf nginx (deploy/site/Dockerfile).
+*
+!index.html
+!robots.txt
+!sitemap.xml
+!img/
+!deploy/site/
