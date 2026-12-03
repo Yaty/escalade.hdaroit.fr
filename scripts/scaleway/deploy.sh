@@ -76,12 +76,20 @@ wait_ready "$cid"
 cdomain="$(s container container get "$cid" | jq -r '.public_endpoint // .domain_name' | sed 's#^https://##')"
 
 step "Vérifications"
-for path in / /robots.txt /sitemap.xml /img/cover.webp; do
-  code="$(curl -s -o /dev/null -w '%{http_code}' "https://$cdomain$path")"
-  [ "$code" = 200 ] || die "$path : HTTP $code"
-done
-code="$(curl -s -o /dev/null -w '%{http_code}' "https://$cdomain/inexistant")"
-[ "$code" = 404 ] || die "page inexistante : HTTP $code (404 attendu)"
-echo "pages 200, 404 correcte"
+# Seul $SITE_HOST sert le site ; le domaine *.scw.cloud du conteneur redirige vers lui.
+# On interroge l'endpoint du conteneur avec l'hôte du site en en-tête : la vérification porte
+# ainsi sur la nouvelle révision, sans dépendre du DNS (curl -4 : l'IPv6 du PC est refusée).
+check() {  # check <hôte> <chemin> <code attendu> [Location attendue]
+  local out code loc
+  out="$(curl -4 -s -o /dev/null -w '%{http_code} %{redirect_url}' -H "Host: $1" "https://$cdomain$2")"
+  code="${out%% *}"; loc="${out#* }"
+  [ "$code" = "$3" ] || die "$1$2 : HTTP $code ($3 attendu)"
+  [ -z "${4:-}" ] || [ "$loc" = "$4" ] || die "$1$2 : redirige vers « $loc » (« $4 » attendu)"
+}
+for path in / /robots.txt /sitemap.xml /img/cover.webp; do check "$SITE_HOST" "$path" 200; done
+check "$SITE_HOST" /inexistant 404
+check "$SITE_HOST" /index.html 301 "https://$SITE_HOST/"
+check "$cdomain" /robots.txt 301 "https://$SITE_HOST/robots.txt"
+echo "pages 200, 404 correcte, redirections 301 correctes"
 echo
-echo "Site : https://$cdomain"
+echo "Site : https://$SITE_HOST"
