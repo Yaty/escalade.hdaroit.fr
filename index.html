@@ -15,10 +15,14 @@
     <meta name="description" content="Moniteur d'escalade. Stages falaise & grandes voies : Normandie (Clécy, Mortain, Andelys), Hautes-Alpes, Verdon, Calanques. Réservez votre sortie !">
 
     <link rel="canonical" href="https://escalade.hdaroit.fr/">
+    <link rel="alternate" hreflang="fr" href="https://escalade.hdaroit.fr/">
+    <link rel="alternate" hreflang="en" href="https://escalade.hdaroit.fr/en/">
+    <link rel="alternate" hreflang="x-default" href="https://escalade.hdaroit.fr/">
     <meta name="robots" content="index, follow">
 
     <meta property="og:site_name" content="Hugo Da Roit | Moniteur Escalade">
     <meta property="og:locale" content="fr_FR">
+    <meta property="og:locale:alternate" content="en_GB">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://escalade.hdaroit.fr/">
     <meta property="og:title" content="Hugo Da Roit - Escalade : Normandie & Hautes-Alpes">
@@ -36,35 +40,106 @@
     <script type="application/ld+json">
         {
             "@context": "https://schema.org",
-            "@type": "ProfessionalService",
-            "name": "Hugo Da Roit - Moniteur Escalade",
-            "image": "https://escalade.hdaroit.fr/img/hugo.webp",
-            "@id": "https://escalade.hdaroit.fr/",
-            "url": "https://escalade.hdaroit.fr/",
-            "email": "escalade@hdaroit.fr",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Hautes-Alpes",
-                "postalCode": "05000",
-                "addressRegion": "Provence-Alpes-Côte d'Azur",
-                "addressCountry": "FR"
-            },
-            "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 44.5,
-                "longitude": 6.0
-            },
-            "areaServed": [
-                "Hautes-Alpes",
-                "Normandie",
-                "Calvados",
-                "Manche",
-                "Seine-Maritime",
-                "Eure",
-                "Orne"
-            ],
-            "priceRange": "$$",
-            "description": "Moniteur d'escalade proposant des stages en Normandie et dans le Sud-Est."
+            "@graph": [
+                {
+                    "@type": "ProfessionalService",
+                    "@id": "https://escalade.hdaroit.fr/#business",
+                    "name": "Hugo Da Roit - Moniteur Escalade",
+                    "legalName": "ESCADEV",
+                    "image": "https://escalade.hdaroit.fr/img/hugo.webp",
+                    "url": "https://escalade.hdaroit.fr/",
+                    "email": "escalade@hdaroit.fr",
+                    "founder": { "@id": "https://escalade.hdaroit.fr/#hugo" },
+                    "address": {
+                        "@type": "PostalAddress",
+                        "addressLocality": "Hautes-Alpes",
+                        "postalCode": "05000",
+                        "addressRegion": "Provence-Alpes-Côte d'Azur",
+                        "addressCountry": "FR"
+                    },
+                    "geo": {
+                        "@type": "GeoCoordinates",
+                        "latitude": 44.5,
+                        "longitude": 6.0
+                    },
+                    "areaServed": [
+                        "Hautes-Alpes",
+                        "Normandie",
+                        "Calvados",
+                        "Manche",
+                        "Seine-Maritime",
+                        "Eure",
+                        "Orne",
+                        "Alpes-de-Haute-Provence",
+                        "Bouches-du-Rhône",
+                        "Isère"
+                    ],
+                    "knowsLanguage": ["fr", "en"],
+                    "priceRange": "Sur demande",
+                    "description": "Moniteur d'escalade diplômé d'État (DEJEPS) : stages falaise, grandes voies, terrain d'aventure et encadrement de clubs, dans les Hautes-Alpes, en Normandie, au Verdon et dans les Calanques.",
+                    "sameAs": ["https://www.instagram.com/hugo.daroit/"]
+                },
+                {
+                    "@type": "Person",
+                    "@id": "https://escalade.hdaroit.fr/#hugo",
+                    "name": "Hugo Da Roit",
+                    "jobTitle": "Moniteur d'escalade DEJEPS",
+                    "image": "https://escalade.hdaroit.fr/img/hugo.webp",
+                    "worksFor": { "@id": "https://escalade.hdaroit.fr/#business" },
+                    "hasCredential": {
+                        "@type": "EducationalOccupationalCredential",
+                        "name": "DEJEPS Escalade en Milieux Naturels",
+                        "credentialCategory": "Diplôme d'État",
+                        "url": "https://recherche-educateur.sports.gouv.fr/CartePro/01422ED0045"
+                    },
+                    "sameAs": ["https://www.instagram.com/hugo.daroit/"]
+                },
+                {
+                    "@type": "WebPage",
+                    "@id": "https://escalade.hdaroit.fr/#page",
+                    "url": "https://escalade.hdaroit.fr/",
+                    "name": "Hugo Da Roit | Moniteur Escalade : Normandie & Hautes-Alpes",
+                    "inLanguage": "fr",
+                    "about": { "@id": "https://escalade.hdaroit.fr/#business" }
+                },
+                {
+                    "@type": "FAQPage",
+                    "@id": "https://escalade.hdaroit.fr/#faq",
+                    "inLanguage": "fr",
+                    "mainEntity": [
+                        {
+                            "@type": "Question",
+                            "name": "Quel est le diplôme de Hugo Da Roit ?",
+                            "acceptedAnswer": { "@type": "Answer", "text": "Hugo Da Roit est titulaire du DEJEPS Escalade en Milieux Naturels, le diplôme d'État pour encadrer l'escalade contre rémunération en falaise et en grande voie. Sa carte professionnelle (n° 01422ED0045) est vérifiable sur le site du Ministère des Sports." }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Où se déroulent les stages d'escalade ?",
+                            "acceptedAnswer": { "@type": "Answer", "text": "Dans les Hautes-Alpes (Ailefroide, Briançonnais), dans les Baronnies (Orpierre), en Normandie (Clécy, Mortain, Les Andelys, Flamanville) et sur les grands sites du Sud-Est : Gorges du Verdon, Calanques de Marseille, Annot, Presles. Des voyages sont aussi possibles (Corse, Maroc…)." }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Faut-il déjà savoir grimper ?",
+                            "acceptedAnswer": { "@type": "Answer", "text": "Pas pour le coaching falaise, ouvert aux débutants comme aux grimpeurs confirmés. Les stages grandes voies conviennent aux grimpeurs de salle ou de falaise qui veulent devenir autonomes en plusieurs longueurs." }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Encadrez-vous les clubs et les groupes ?",
+                            "acceptedAnswer": { "@type": "Answer", "text": "Oui. Hugo Da Roit encadre des séjours de clubs, notamment des clubs normands qui viennent grimper dans le Sud : logistique escalade et encadrement complet, sur devis." }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Quels sont les tarifs ?",
+                            "acceptedAnswer": { "@type": "Answer", "text": "Les tarifs sont communiqués sur demande par email à escalade@hdaroit.fr. Les stages collectifs et l'encadrement de clubs font l'objet d'un devis." }
+                        },
+                        {
+                            "@type": "Question",
+                            "name": "Comment réserver une sortie ?",
+                            "acceptedAnswer": { "@type": "Answer", "text": "Écrivez à escalade@hdaroit.fr en indiquant vos dates, votre niveau, le nombre de personnes et le site souhaité." }
+                        }
+                    ]
+                }
+            ]
         }
     </script>
 
@@ -212,6 +287,17 @@
 
         .legal-section { background: #000; padding: 60px 0 20px 0; font-size: 0.85rem; color: #777; border-top: 1px solid #222; }
         .legal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .faq-list { max-width: 800px; }
+        .faq-item { border-bottom: 1px solid #333; padding: 25px 0; }
+        .faq-item:last-child { border-bottom: none; }
+        .faq-item h3 { font-size: 1.15rem; margin-bottom: 10px; }
+        .faq-item p { margin-bottom: 0; }
+        .faq-item a { color: var(--accent); }
+
+        .nav-right { display: flex; align-items: center; }
+        .lang-switch { margin-left: 25px; font-size: 0.85rem; font-weight: 700; border: 1px solid #444; border-radius: 4px; padding: 3px 8px; }
+        .lang-switch:hover { color: var(--accent); border-color: var(--accent); }
+
         .legal-col h3 { color: #aaa; font-size: 0.9rem; text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; }        .legal-link { color: #888; border-bottom: 1px dotted #444; }
         .legal-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
@@ -221,6 +307,7 @@
             h1 { font-size: 2.2rem !important; }
             .nav-links { display: none; }
             .navbar { justify-content: center; }
+            .lang-switch { margin-left: 0; }
             section { padding: 60px 0; }
             .pricing-container { padding: 20px; }
         }
@@ -231,11 +318,15 @@
 <nav class="navbar">
     <div class="container nav-inner">
         <a href="#" class="logo" title="Retour à l'accueil - Hugo Da Roit">HUGO DA ROIT</a>
-        <div class="nav-links">
-            <a href="#about" title="Présentation du moniteur">Le Moniteur</a>
-            <a href="#activities" title="Voir les stages et le coaching">Stages & Coaching</a>
-            <a href="#destinations" title="Découvrir les spots en Normandie et Alpes">Normandie & Alpes</a>
-            <a href="#contact" style="color:var(--accent)" title="Me contacter">Contact</a>
+        <div class="nav-right">
+            <div class="nav-links">
+                <a href="#about" title="Présentation du moniteur">Le Moniteur</a>
+                <a href="#activities" title="Voir les stages et le coaching">Stages & Coaching</a>
+                <a href="#destinations" title="Découvrir les spots en Normandie et Alpes">Normandie & Alpes</a>
+                <a href="#faq" title="Questions fréquentes">FAQ</a>
+                <a href="#contact" style="color:var(--accent)" title="Me contacter">Contact</a>
+            </div>
+            <a href="/en/" class="lang-switch" hreflang="en" lang="en" title="English version">EN</a>
         </div>
     </div>
 </nav>
@@ -350,13 +441,14 @@
         </div>
 
         <div class="pricing-container">
-            <h3 style="text-align: center; color: var(--accent);">Tarifs Indicatifs</h3>
+            <h3 style="text-align: center; color: var(--accent);">Tarifs</h3>
             <table class="pricing-table">
-                <tr><td>Engagement journée (Grande Voie)</td><td class="price">dès 260 €</td></tr>
-                <tr><td>Cours particulier (Demi-journée)</td><td class="price">160 €</td></tr>
+                <tr><td>Engagement journée (Grande Voie)</td><td class="price">Sur demande</td></tr>
+                <tr><td>Cours particulier (Demi-journée)</td><td class="price">Sur demande</td></tr>
                 <tr><td>Stage collectif (Semaine)</td><td class="price">Sur devis</td></tr>
                 <tr><td>Encadrement Club / Groupe</td><td class="price">Sur devis</td></tr>
             </table>
+            <p style="text-align: center;">Demandez un tarif par email : <a href="mailto:escalade@hdaroit.fr" title="Demander un tarif par email">escalade@hdaroit.fr</a></p>
         </div>
     </div>
 </section>
@@ -368,7 +460,7 @@
 <section id="destinations">
     <div class="container">
         <h2>Terrains de jeux</h2>
-        <p>Du granit Normand au calcaire Alpin. Je vous guide sur les meilleurs spots.</p>
+        <p>Du grès normand au granit et au calcaire alpins. Je vous guide sur les meilleurs spots.</p>
         <div class="destinations-grid">
 
             <div class="dest-card">
@@ -425,6 +517,38 @@
 <div class="breaker-section" id="breaker2">
     <div class="breaker-bg" id="breaker2-bg" title="Grande Voie Corse"></div>
 </div>
+
+<section id="faq">
+    <div class="container">
+        <h2>Questions fréquentes</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <h3>Quel est le diplôme de Hugo Da Roit ?</h3>
+                <p>Hugo Da Roit est titulaire du <strong>DEJEPS Escalade en Milieux Naturels</strong>, le diplôme d'État pour encadrer l'escalade contre rémunération en falaise et en grande voie. Sa carte professionnelle (n° <a href="https://recherche-educateur.sports.gouv.fr/CartePro/01422ED0045" target="_blank" title="Vérifier la carte professionnelle sur le site du Ministère">01422ED0045</a>) est vérifiable sur le site du Ministère des Sports.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Où se déroulent les stages d'escalade ?</h3>
+                <p>Dans les <strong>Hautes-Alpes</strong> (Ailefroide, Briançonnais), dans les Baronnies (Orpierre), en <strong>Normandie</strong> (Clécy, Mortain, Les Andelys, Flamanville) et sur les grands sites du Sud-Est : Gorges du Verdon, Calanques de Marseille, Annot, Presles. Des voyages sont aussi possibles (Corse, Maroc…).</p>
+            </div>
+            <div class="faq-item">
+                <h3>Faut-il déjà savoir grimper ?</h3>
+                <p>Pas pour le coaching falaise, ouvert aux débutants comme aux grimpeurs confirmés. Les stages grandes voies conviennent aux grimpeurs de salle ou de falaise qui veulent devenir autonomes en plusieurs longueurs.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Encadrez-vous les clubs et les groupes ?</h3>
+                <p>Oui. Hugo Da Roit encadre des séjours de clubs, notamment des clubs normands qui viennent grimper dans le Sud : logistique escalade et encadrement complet, sur devis.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Quels sont les tarifs ?</h3>
+                <p>Les tarifs sont communiqués sur demande par email à <a href="mailto:escalade@hdaroit.fr" title="Demander un tarif par email">escalade@hdaroit.fr</a>. Les stages collectifs et l'encadrement de clubs font l'objet d'un devis.</p>
+            </div>
+            <div class="faq-item">
+                <h3>Comment réserver une sortie ?</h3>
+                <p>Écrivez à <a href="mailto:escalade@hdaroit.fr" title="Réserver par email">escalade@hdaroit.fr</a> en indiquant vos dates, votre niveau, le nombre de personnes et le site souhaité.</p>
+            </div>
+        </div>
+    </div>
+</section>
 
 <section id="contact" style="background-color: var(--surface-color); border:none;">
     <div class="container" style="text-align: center; max-width: 600px;">

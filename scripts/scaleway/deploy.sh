@@ -44,7 +44,7 @@ fi
 
 step "Image du site"
 tag="$(git -C "$repo" rev-parse --short=12 HEAD)"
-git -C "$repo" diff --quiet HEAD -- && [ -z "$(git -C "$repo" ls-files --others --exclude-standard -- index.html img robots.txt sitemap.xml deploy)" ] \
+git -C "$repo" diff --quiet HEAD -- && [ -z "$(git -C "$repo" ls-files --others --exclude-standard -- index.html en img robots.txt sitemap.xml llms.txt deploy)" ] \
   || tag="$tag-modifs-$(date +%Y%m%d%H%M%S)"
 image="rg.$SCW_REGION.scw.cloud/$REGISTRY_NAMESPACE/site:$tag"
 scw -p "$SCW_PROFILE" registry login region="$SCW_REGION" >/dev/null 2>&1
@@ -86,9 +86,10 @@ check() {  # check <hôte> <chemin> <code attendu> [Location attendue]
   [ "$code" = "$3" ] || die "$1$2 : HTTP $code ($3 attendu)"
   [ -z "${4:-}" ] || [ "$loc" = "$4" ] || die "$1$2 : redirige vers « $loc » (« $4 » attendu)"
 }
-for path in / /robots.txt /sitemap.xml /img/cover.webp; do check "$SITE_HOST" "$path" 200; done
+for path in / /en/ /robots.txt /sitemap.xml /llms.txt /img/cover.webp; do check "$SITE_HOST" "$path" 200; done
 check "$SITE_HOST" /inexistant 404
 check "$SITE_HOST" /index.html 301 "https://$SITE_HOST/"
+check "$SITE_HOST" /en/index.html 301 "https://$SITE_HOST/en/"
 check "$cdomain" /robots.txt 301 "https://$SITE_HOST/robots.txt"
 echo "pages 200, 404 correcte, redirections 301 correctes"
 echo

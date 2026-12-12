@@ -4,7 +4,8 @@
 FROM nginxinc/nginx-unprivileged:1.30-alpine
 
 COPY deploy/site/default.conf /etc/nginx/conf.d/default.conf
-COPY index.html robots.txt sitemap.xml /usr/share/nginx/html/
+COPY index.html robots.txt sitemap.xml llms.txt /usr/share/nginx/html/
+COPY en/ /usr/share/nginx/html/en/
 COPY img/ /usr/share/nginx/html/img/
 
 EXPOSE 8080

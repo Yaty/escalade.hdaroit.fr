@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
     <loc>https://escalade.hdaroit.fr/</loc>
-    <lastmod>2025-12-28</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.00</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://escalade.hdaroit.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://escalade.hdaroit.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://escalade.hdaroit.fr/"/>
 
     <image:image>
       <image:loc>https://escalade.hdaroit.fr/img/cover.webp</image:loc>
@@ -46,6 +50,47 @@
     <image:image>
       <image:loc>https://escalade.hdaroit.fr/img/img2.webp</image:loc>
       <image:title>Grande Voie Montagne Corse</image:title>
+    </image:image>
+
+  </url>
+
+  <url>
+    <loc>https://escalade.hdaroit.fr/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://escalade.hdaroit.fr/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://escalade.hdaroit.fr/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://escalade.hdaroit.fr/"/>
+
+    <image:image>
+      <image:loc>https://escalade.hdaroit.fr/img/cover.webp</image:loc>
+      <image:title>Rock climbing courses in the French Alps and Normandy</image:title>
+      <image:caption>Rock climbing instructor running courses from the crags of Normandy to the peaks of the Alps</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://escalade.hdaroit.fr/img/hugo.webp</image:loc>
+      <image:title>Hugo Da Roit - State-certified rock climbing instructor (DEJEPS)</image:title>
+      <image:caption>Professional instruction for sport climbing and multi-pitch routes</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://escalade.hdaroit.fr/img/normandie.webp</image:loc>
+      <image:title>Rock climbing in Normandy: Clécy, Mortain, Les Andelys</image:title>
+      <image:caption>Climbing areas in Normandy: Suisse Normande, La Fosse Arthour and the Seine cliffs</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://escalade.hdaroit.fr/img/sud.webp</image:loc>
+      <image:title>Rock climbing in the Hautes-Alpes: Ailefroide and Briançon</image:title>
+      <image:caption>Multi-pitch climbing courses in the Écrins, Orpierre and the Briançon area</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://escalade.hdaroit.fr/img/voyage.webp</image:loc>
+      <image:title>Multi-pitch climbing in the Verdon Gorge, Presles and the Calanques</image:title>
+      <image:caption>Climbing trips to the great destinations: Verdon Gorge, Calanques, Corsica and Annot</image:caption>
     </image:image>
 
   </url>
